@@ -572,7 +572,8 @@ void AccountList::setListFilePath(QString path, bool autosave)
 bool AccountList::anyAccountIsValid()
 {
     for (auto account : m_accounts) {
-        if (account->ownsMinecraft()) {
+        // Offline accounts are always usable and must not require a Microsoft account.
+        if (account->accountType() == AccountType::Offline || account->ownsMinecraft()) {
             return true;
         }
     }
